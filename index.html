@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>Perini Management · Smart Digital Business Card</title>
+
+  <style>
+    * { box-sizing:border-box; -webkit-font-smoothing:antialiased; }
+    html, body {
+      margin:0;
+      padding:0;
+      height:100%;
+      width:100%;
+    }
+    body {
+      background-color:#0f0f0f;
+      color:#fff;
+      font-family:system-ui,Roboto,Arial,sans-serif;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .frame {
+      width:100%;
+      max-width:520px;       /* verticale 9:16, leggermente più ampio */
+      height:100%;
+      max-height:900px;      /* pensato per 1080x1920 */
+      padding:16px 18px 28px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+    }
+
+    .header {
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin-bottom:10px;
+    }
+
+    .logo {
+      width:56px;
+      height:56px;
+      border-radius:50%;
+      overflow:hidden;
+      background:#222;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .logo img {
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    .brand-text {
+      display:flex;
+      flex-direction:column;
+      gap:2px;
+    }
+
+    .brand-name {
+      font-size:1.05rem;
+      font-weight:700;
+      letter-spacing:1px;
+      text-transform:uppercase;
+    }
+
+    .brand-tag {
+      font-size:0.78rem;
+      color:rgba(255,255,255,0.7);
+    }
+
+    .card {
+      flex:1;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:flex-start;
+    }
+
+    .video-wrapper {
+      width:100%;
+      border-radius:22px;
+      background:rgba(196,167,125,0.12);
+      box-shadow:
+        0 24px 64px rgba(196,167,125,0.3),
+        0 40px 120px rgba(0,0,0,0.85);
+      border:1px solid rgba(196,167,125,0.25);
+      padding:10px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .badge {
+      position:absolute;
+      left:16px;
+      top:16px;
+      background:rgba(0,0,0,0.7);
+      border:1px solid rgba(196,167,125,0.9);
+      padding:6px 10px;
+      font-size:11px;
+      font-weight:600;
+      border-radius:999px;
+      color:#c4a77d;
+    }
+
+    .profile-video {
+      width:100%;
+      border-radius:16px;
+      background-color:#000;
+      object-fit:cover;
+      max-height:50vh;
+    }
+
+    #startOverlay {
+      position:absolute;
+      inset:0;
+      border-radius:16px;
+      background:linear-gradient(to top,rgba(0,0,0,0.85),rgba(0,0,0,0.4));
+      color:#fff;
+      font-size:0.95rem;
+      font-weight:500;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      cursor:pointer;
+      z-index:4;
+      padding:18px;
+    }
+
+    #startButton {
+      background:#c4a77d;
+      color:#000;
+      font-weight:700;
+      font-size:0.9rem;
+      padding:10px 18px;
+      border-radius:999px;
+      box-shadow:
+        0 12px 32px rgba(196,167,125,0.6),
+        0 2px 4px rgba(0,0,0,0.8);
+      margin-top:12px;
+    }
+
+    .info {
+      text-align:center;
+      margin-top:14px;
+      margin-bottom:16px;
+    }
+
+    .name {
+      font-size:1.15rem;
+      font-weight:700;
+      letter-spacing:1px;
+      text-transform:uppercase;
+    }
+
+    .role {
+      font-size:0.85rem;
+      color:rgba(255,255,255,0.7);
+      margin-top:4px;
+    }
+
+    .buttons {
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      width:100%;
+      margin-top:4px;
+    }
+
+    .btn {
+      background:#141414;
+      border-radius:14px;
+      padding:14px 18px;
+      border:1px solid rgba(255,255,255,0.16);
+      box-shadow:0 20px 40px rgba(0,0,0,0.65);
+      text-decoration:none;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      color:#fff;
+      font-size:0.92rem;
+      font-weight:500;
+      transition: all 0.22s ease;
+    }
+
+    .btn:hover {
+      transform:scale(1.03);
+      border-color:#c4a77d;
+      box-shadow:0 0 20px rgba(196,167,125,0.45);
+    }
+
+    .btn-main {
+      background:linear-gradient(135deg,#c4a77d,#e8c595);
+      color:#111;
+      border-color:#e8c595;
+    }
+
+    .btn-main .btn-title { color:#111; }
+    .btn-main .btn-desc  { color:rgba(0,0,0,0.7); }
+
+    .btn-title { font-weight:600; font-size:0.98rem; }
+    .btn-desc  { color:rgba(255,255,255,0.7); font-size:0.78rem; margin-top:2px; }
+    .btn-arrow { color:#c4a77d; font-weight:600; font-size:1.05rem; padding-left:14px; }
+
+    .footer-note {
+      margin-top:14px;
+      color:rgba(255,255,255,0.45);
+      font-size:0.68rem;
+      text-align:center;
+      line-height:1.4;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="frame">
+
+    <header class="header">
+      <div class="logo">
+        <!-- metti qui il logo reale -->
+        <img src="logo-perini.png" alt="Perini Management Logo" />
+      </div>
+      <div class="brand-text">
+        <div class="brand-name">Perini Management</div>
+        <div class="brand-tag">Creative & Digital Agency · Arezzo</div>
+      </div>
+    </header>
+
+    <div class="card">
+
+      <div class="video-wrapper">
+        <div class="badge">Benvenuti in Perini Management</div>
+
+        <video
+          id="profileVideo"
+          class="profile-video"
+          src="video_intro.mp4"
+          playsinline
+          webkit-playsinline
+          controlslist="nodownload noplaybackrate"
+          preload="auto"
+        ></video>
+
+        <div id="startOverlay">
+          <div>Tocca per ascoltare il messaggio di benvenuto</div>
+          <div id="startButton">▶ Avvia la presentazione</div>
+        </div>
+      </div>
+
+      <div class="info">
+        <div class="name">Massimo Perini</div>
+        <div class="role">CEO & Founder · Digital Mentor</div>
+      </div>
+
+      <div class="buttons">
+
+        <!-- 1️⃣ Assistente AI (apre ai.html in verticale) -->
+        <a class="btn btn-main" href="ai.html">
+          <div>
+            <div class="btn-title">🤖 Parla con il nostro Assistente Virtuale</div>
+            <div class="btn-desc">Fai una domanda su servizi, progetti e soluzioni digitali</div>
+          </div>
+          <div class="btn-arrow">›</div>
+        </a>
+
+        <!-- 2️⃣ WhatsApp -->
+        <a class="btn" href="https://wa.me/393428047007" target="_blank">
+          <div>
+            <div class="btn-title">💬 WhatsApp</div>
+            <div class="btn-desc">Scrivici per una consulenza gratuita</div>
+          </div>
+          <div class="btn-arrow">›</div>
+        </a>
+
+        <!-- 3️⃣ LinkedIn -->
+        <a class="btn" href="https://www.linkedin.com/company/perini-management/" target="_blank">
+          <div>
+            <div class="btn-title">in LinkedIn</div>
+            <div class="btn-desc">Segui Perini Management su LinkedIn</div>
+          </div>
+          <div class="btn-arrow">›</div>
+        </a>
+
+        <!-- 4️⃣ Sito ufficiale -->
+        <a class="btn" href="https://perinimanagement.it/" target="_blank">
+          <div>
+            <div class="btn-title">🌐 Sito ufficiale</div>
+            <div class="btn-desc">perinimanagement.it</div>
+          </div>
+          <div class="btn-arrow">›</div>
+        </a>
+
+      </div>
+
+      <div class="footer-note">
+        Questa smart card digitale è pensata per schermi verticali 9:16.<br/>
+        Salvala nei preferiti o condividila con i tuoi contatti.
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const videoEl = document.getElementById('profileVideo');
+    const startOverlay = document.getElementById('startOverlay');
+
+    function startPresentation() {
+      startOverlay.style.display = 'none';
+      videoEl.muted = false;
+      try { videoEl.currentTime = 0; } catch(e){}
+      videoEl.play().catch(()=>{});
+    }
+
+    startOverlay.addEventListener('click', startPresentation);
+    startOverlay.addEventListener('touchstart', function(e){
+      e.preventDefault();
+      startPresentation();
+    }, { passive:false });
+  </script>
+
+</body>
+</html>
